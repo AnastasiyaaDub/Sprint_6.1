@@ -15,5 +15,4 @@ public class HomePageElements {
 
     //Куки
     public static final By COOKIE = By.xpath("//button[text()='да все привыкли']");
-    //public static final String COOKIE = "да все привыкли";
 }

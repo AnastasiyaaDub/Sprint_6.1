@@ -48,9 +48,15 @@ public abstract class TestBase {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--start-maximized");
         options.addArguments("--disable-notifications");
+        //доп опции(если проблема не решиться, то можно удалить)
+        options.addArguments("--remote-allow-origins=*");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+
         driver = new ChromeDriver(options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
     }
     protected void setupFirefoxDriver() {
         driver = new FirefoxDriver();

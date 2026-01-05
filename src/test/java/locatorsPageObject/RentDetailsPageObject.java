@@ -1,9 +1,6 @@
 package locatorsPageObject;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -78,19 +75,18 @@ public class RentDetailsPageObject {
         );
 
         try {
-            driver.findElement(dateLocator).click();
-        } catch (NoSuchElementException e) {
+            WebElement dateElement = wait.until(ExpectedConditions.elementToBeClickable(dateLocator));
+            dateElement.click();
+        } catch (TimeoutException e) {
             // Кликаем на кнопку следующего месяца
             driver.findElement(By.cssSelector(".react-datepicker__navigation--next")).click();
 
             // Ждем обновления календаря
-            try {
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-                Thread.currentThread().interrupt();
-            }
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(
+                    By.xpath("//div[contains(@class, 'react-datepicker__day--disabled') and text()='" + dayString + "']")));
 
-            driver.findElement(dateLocator).click();
+            WebElement dateElement = wait.until(ExpectedConditions.elementToBeClickable(dateLocator));
+            dateElement.click();
         }
             return this;
         }
@@ -120,5 +116,37 @@ public class RentDetailsPageObject {
             driver.findElement(RentDetailsPageObject.ORDER_BUTTON).click();
             return this;
         }
+
+    public RentDetailsPageObject clickConfirmOrderButton() {
+
+            // Ждем появления кнопки подтверждения
+            wait.until(ExpectedConditions.elementToBeClickable(CONFIRM_BUTTON)).click();
+            return this;
+    }
+
+    // Метод для проверки, отображается ли сообщение об успешном оформлении заказа
+    public boolean isOrderSuccessDisplayed() {
+        try {
+            // Ждем появления модального окна с успешным оформлением
+            WebElement successElement = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(ORDER_SUCCESS));
+            return successElement.isDisplayed();
+        } catch (TimeoutException e) {
+            System.err.println("Order success message not displayed: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // Метод для получения текста сообщения об успехе
+    public String getOrderSuccessMessage() {
+        try {
+            WebElement successElement = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(ORDER_SUCCESS));
+            return successElement.getText();
+        } catch (TimeoutException e) {
+            System.err.println("Cannot get success message: " + e.getMessage());
+            return "";
+        }
+    }
     }
 
