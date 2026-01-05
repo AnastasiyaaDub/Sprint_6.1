@@ -13,14 +13,14 @@ public class OrderFormPageObject {
     private final WebDriverWait wait;
 
     //Локаторы для формы данных клиента
-    public static final By firstNameInput = By.xpath(".//input[@placeholder='* Имя']");
-    public static final By lastNameInput = By.xpath(".//input[@placeholder='* Фамилия']");
-    public static final By addressInput = By.xpath(".//input[@placeholder='* Адрес: куда привезти заказ']");
-    public static final By metroSelect = By.xpath(".//input[@placeholder='* Станция метро']");
-    public static final By phoneInput = By.xpath(".//input[@placeholder='* Телефон: на него позвонит курьер']");
+    public static final By FIRST_NAME_INPUT = By.xpath(".//input[@placeholder='* Имя']");
+    public static final By LAST_NAME_INPUT = By.xpath(".//input[@placeholder='* Фамилия']");
+    public static final By ADDRESS_INPUT = By.xpath(".//input[@placeholder='* Адрес: куда привезти заказ']");
+    public static final By METRO_SELECT = By.xpath(".//input[@placeholder='* Станция метро']");
+    public static final By PHONE_INPUT = By.xpath(".//input[@placeholder='* Телефон: на него позвонит курьер']");
 
     //кнопка "Далее" после заполнения формы
-    public static final By nextButton = By.xpath(".//button[text()='Далее']");
+    public static final By NEXT_BUTTON = By.xpath(".//button[text()='Далее']");
 
     public OrderFormPageObject(WebDriver driver) {
         this.driver = driver;
@@ -29,28 +29,28 @@ public class OrderFormPageObject {
 
     //Заполнение имени клиента
     public OrderFormPageObject enterFirstName(String firstName){
-    driver.findElement(firstNameInput).clear();
-    driver.findElement(firstNameInput).sendKeys(firstName);
+    driver.findElement(FIRST_NAME_INPUT).clear();
+    driver.findElement(FIRST_NAME_INPUT).sendKeys(firstName);
     return this;
 }
 
     //Заполнение фамилии
     public OrderFormPageObject enterLastName(String lastName){
-        driver.findElement(lastNameInput).clear();
-        driver.findElement(lastNameInput).sendKeys(lastName);
+        driver.findElement(LAST_NAME_INPUT).clear();
+        driver.findElement(LAST_NAME_INPUT).sendKeys(lastName);
         return this;
     }
 
     //Заполнение адреса
     public OrderFormPageObject enterAddress(String address){
-        driver.findElement(addressInput).clear();
-        driver.findElement(addressInput).sendKeys(address);
+        driver.findElement(ADDRESS_INPUT).clear();
+        driver.findElement(ADDRESS_INPUT).sendKeys(address);
         return this;
     }
 
     //Выбор станции метро из списка
     public OrderFormPageObject selectMetroStation(String stationName) {
-        WebElement metroField = wait.until(ExpectedConditions.elementToBeClickable(metroSelect));
+        WebElement metroField = wait.until(ExpectedConditions.elementToBeClickable(METRO_SELECT));
         metroField.click();
         metroField.sendKeys(stationName);
 
@@ -62,14 +62,14 @@ public class OrderFormPageObject {
 
     //заполнение номера телефона
     public OrderFormPageObject enterPhone(String phone) {
-        driver.findElement(phoneInput).clear();
-        driver.findElement(phoneInput).sendKeys(phone);
+        driver.findElement(PHONE_INPUT).clear();
+        driver.findElement(PHONE_INPUT).sendKeys(phone);
         return this;
     }
 
     //Продолжить оформление
     public OrderFormPageObject clickNextButton() {
-        driver.findElement(nextButton).click();
+        driver.findElement(NEXT_BUTTON).click();
         return this;
     }
 

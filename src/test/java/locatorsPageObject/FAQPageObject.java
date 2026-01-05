@@ -12,44 +12,44 @@ public class FAQPageObject {
 
 
     //Вопрос №1
-    public static final By question1 = By.id("accordion__heading-0");
+    public static final By QUESTION_1 = By.id("accordion__heading-0");
     //Ответ №1
-    public static final By answer1 = By.id("accordion__panel-0");
+    public static final By ANSWER_1 = By.id("accordion__panel-0");
 
     //Вопрос №2
-    public static final By question2 = By.id("accordion__heading-1");
+    public static final By QUESTION_2 = By.id("accordion__heading-1");
     //Ответ №2
-    public static final By answer2 = By.id("accordion__panel-1");
+    public static final By ANSWER_2 = By.id("accordion__panel-1");
 
     //Вопрос №3
-    public static final By question3 = By.id("accordion__heading-2");
+    public static final By QUESTION_3 = By.id("accordion__heading-2");
     //Ответ №3
-    public static final By answer3 = By.id("accordion__panel-2");
+    public static final By ANSWER_3 = By.id("accordion__panel-2");
 
     //Вопрос №4
-    public static final By question4 = By.id("accordion__heading-3");
+    public static final By QUESTION_4 = By.id("accordion__heading-3");
     //Ответ №4
-    public static final By answer4 = By.id("accordion__panel-3");
+    public static final By ANSWER_4 = By.id("accordion__panel-3");
 
     //Вопрос №5
-    public static final By question5 = By.id("accordion__heading-4");
+    public static final By QUESTION_5 = By.id("accordion__heading-4");
     //Ответ №5
-    public static final By answer5 = By.id("accordion__panel-4");
+    public static final By ANSWER_5 = By.id("accordion__panel-4");
 
     //Вопрос №6
-    public static final By question6 = By.id("accordion__heading-5");
+    public static final By QUESTION_6 = By.id("accordion__heading-5");
     //Ответ №6
-    public static final By answer6 = By.id("accordion__panel-5");
+    public static final By ANSWER_6 = By.id("accordion__panel-5");
 
     //Вопрос №7
-    public static final By question7 = By.id("accordion__heading-6");
+    public static final By QUESTION_7 = By.id("accordion__heading-6");
     //Ответ №7
-    public static final By answer7 = By.id("accordion__panel-6");
+    public static final By ANSWER_7 = By.id("accordion__panel-6");
 
     //Вопрос №8
-    public static final By question8 = By.id("accordion__heading-7");
+    public static final By QUESTION_8 = By.id("accordion__heading-7");
     //Ответ №8
-    public static final By answer8 = By.id("accordion__panel-7");
+    public static final By ANSWER_8 = By.id("accordion__panel-7");
 
     public FAQPageObject(WebDriver driver) {
     this.driver = driver;

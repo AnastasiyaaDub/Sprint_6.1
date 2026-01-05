@@ -14,7 +14,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.stream.Stream;
 
-import static Locators.HomePageElements.orderButtonBottom;
+import static locators.HomePageElements.ORDER_BUTTON_BOTTOM;
 
 
 public class OrderScooterButtonInBottomTest {
@@ -46,7 +46,7 @@ public class OrderScooterButtonInBottomTest {
         RentDetailsPageObject rentDetailsPage = new RentDetailsPageObject(driver);
 
         // Клик по нижней кнопке заказа
-        driver.findElement(orderButtonBottom).click();
+        driver.findElement(ORDER_BUTTON_BOTTOM).click();
 
         orderFormPage
                 .enterFirstName(firstName)
@@ -104,7 +104,7 @@ public class OrderScooterButtonInBottomTest {
     // Метод для скролла до нижней кнопки
     private void scrollToBottomOrderButton() {
         try {
-            WebElement bottomButton = driver.findElement(orderButtonBottom);
+            WebElement bottomButton = driver.findElement(ORDER_BUTTON_BOTTOM);
 
             ((JavascriptExecutor) driver).executeScript(
                     "arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});",
@@ -128,7 +128,7 @@ public class OrderScooterButtonInBottomTest {
 
             // Нажимаем кнопку "Да"
             WebElement confirmBtn = wait.until(
-                    ExpectedConditions.elementToBeClickable(RentDetailsPageObject.confirmButton)
+                    ExpectedConditions.elementToBeClickable(RentDetailsPageObject.CONFIRM_BUTTON)
             );
             confirmBtn.click();
 

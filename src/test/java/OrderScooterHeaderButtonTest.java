@@ -12,7 +12,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import java.time.Duration;
 import java.util.stream.Stream;
 
-import static Locators.HomePageElements.orderButtonInHeader;
+import static locators.HomePageElements.ORDER_BUTTON_IN_HEADER;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class OrderScooterHeaderButtonTest {
@@ -34,7 +34,7 @@ public class OrderScooterHeaderButtonTest {
         OrderFormPageObject orderFormPage = new OrderFormPageObject(driver);
         RentDetailsPageObject rentDetailsPage = new RentDetailsPageObject(driver);
 
-        driver.findElement(orderButtonInHeader).click();
+        driver.findElement(ORDER_BUTTON_IN_HEADER).click();
 
         orderFormPage
                 .enterFirstName(firstName)
@@ -59,8 +59,8 @@ public class OrderScooterHeaderButtonTest {
         }
 
 
-        driver.findElement(RentDetailsPageObject.confirmButton).click();
-        boolean isSuccess = driver.findElement(RentDetailsPageObject.orderSuccess).isDisplayed();
+        driver.findElement(RentDetailsPageObject.CONFIRM_BUTTON).click();
+        boolean isSuccess = driver.findElement(RentDetailsPageObject.ORDER_SUCCESS).isDisplayed();
         assertTrue(isSuccess, "Не отобразилось подтверждение успешного оформления заказа");
     }
 
