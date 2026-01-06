@@ -1,4 +1,4 @@
-package locatorsPageObject;
+package locators.page.object;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;

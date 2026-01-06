@@ -1,4 +1,4 @@
-package testsBase;
+package tests.base;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

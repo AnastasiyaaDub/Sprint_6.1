@@ -1,19 +1,11 @@
-import locatorsPageObject.OrderFormPageObject;
-import locatorsPageObject.RentDetailsPageObject;
-import org.junit.jupiter.api.AfterEach;
+import locators.page.object.OrderFormPageObject;
+import locators.page.object.RentDetailsPageObject;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.*;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.net.Urls;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import testsBase.TestBase;
+import tests.base.TestBase;
 
-import java.time.Duration;
 import java.util.stream.Stream;
 
 import static locators.HomePageElements.*;
