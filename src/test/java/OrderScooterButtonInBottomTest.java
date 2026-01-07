@@ -1,10 +1,10 @@
-import locators.page.object.OrderFormPageObject;
-import locators.page.object.RentDetailsPageObject;
+import pageobject.OrderFormPageObject;
+import pageobject.RentDetailsPageObject;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.*;
-import tests.base.TestBase;
+import tests.TestBase;
 
 import java.util.stream.Stream;
 
